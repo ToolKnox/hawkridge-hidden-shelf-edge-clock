@@ -1,0 +1,35 @@
+# GitHub Actions workflow for the Hidden Shelf Edge Clock firmware (written by Hawkridge).
+# The publish card copies this file to .github/workflows/firmware.yml in the GitHub repository; the paths below assume
+# the firmware folder sits at firmware/ in the repository root.
+name: firmware
+
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host unit tests (digits, LED ranges, hours, dimming, current cap, RTC registers, serial commands)
+        run: make -C firmware/host-tests
+
+  build-nano:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        fqbn: ["arduino:avr:nano:cpu=atmega328", "arduino:avr:nano:cpu=atmega328old"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install core and library (pinned)
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr@1.8.8
+          arduino-cli lib install "Adafruit NeoPixel@1.16.0"
+      - name: Compile for ${{ matrix.fqbn }}
+        run: arduino-cli compile --fqbn "${{ matrix.fqbn }}" --warnings all firmware/hidden_shelf_clock

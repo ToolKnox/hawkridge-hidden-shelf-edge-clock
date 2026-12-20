@@ -1,0 +1,6 @@
+Instructables licence field: Attribution-NonCommercial-ShareAlike (by-nc-sa) - https://creativecommons.org/licenses/by-nc-sa/4.0/
+Article: https://www.instructables.com/How-to-Build-a-Giant-Hidden-Shelf-Edge-Clock/ by DIY Machines (Lewis).
+Covers the article text, the 9 attached STL files and the author photos/diagrams.
+Full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt
+Same files on Thingiverse (https://www.thingiverse.com/thing:4207524): Creative Commons - Attribution - Non-Commercial - Share Alike.
+Not mirrored: the Arduino sketch in https://github.com/DIY-Machines/DigitalClockSmartShelving @ 08e9a167237fa8c39ca765100364b930ec4a506b (no licence).
